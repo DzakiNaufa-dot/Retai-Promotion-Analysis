@@ -12,7 +12,7 @@ Final project mata kuliah **Analisis Data Statistik**, Departemen Statistika, In
 **Sumber data:** [Complete Journey](https://github.com/bradleyboehmke/completejourney) (84.51°), transaksi belanja rumah
 tangga selama Januari–Desember 2017. Lisensi: CC0.
 
-**Alat:** Python (pandas, SciPy, statsmodels, scikit-posthocs, matplotlib, seaborn).
+**Alat:** Python (pandas, SciPy, statsmodels, scikit-posthocs, matplotlib, seaborn), Streamlit, Plotly.
 
 ---
 
@@ -24,9 +24,10 @@ tangga selama Januari–Desember 2017. Lisensi: CC0.
 5. [Rekomendasi](#rekomendasi)
 6. [Data](#data)
 7. [Metode](#metode)
-8. [Mulai cepat](#mulai-cepat)
-9. [Struktur folder](#struktur-folder)
-10. [Keterbatasan](#keterbatasan)
+8. [Dashboard Streamlit](#dashboard-streamlit)
+9. [Mulai cepat](#mulai-cepat)
+10. [Struktur folder](#struktur-folder)
+11. [Keterbatasan](#keterbatasan)
 
 ---
 
@@ -137,7 +138,28 @@ Penyusutan besar terjadi karena sampel data promosi hanya mencakup 2 dari 457 to
 
 ---
 
+## Dashboard Streamlit
+
+![Dashboard](figures/04_dashboard.png)
+
+| Halaman | Isi |
+|---|---|
+| **Ringkasan** | Kesimpulan utama, efek promosi sebelum dan sesudah diskon dikontrol, saran tindakan |
+| **Jenis & Posisi Promosi** | Efek tiap jenis dan posisi promosi dengan selang kepercayaan |
+| **Departemen** | Respons sembilan departemen terhadap promosi |
+| **Eksplorasi Data** | Saring data menurut departemen dan toko, lalu unduh hasilnya |
+| **Metode** | Penyaringan data, uji hipotesis, model, dan keterbatasan |
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```
+
+---
+
 ## Mulai cepat
+
+Menjalankan ulang analisis:
 
 ```bash
 pip install -r requirements.txt
@@ -153,6 +175,7 @@ Slide presentasi ada di [`slides/`](slides/presentasi_analisis_promosi_ritel.pdf
 ```
 ├── README.md
 ├── requirements.txt
+├── app/                       # dashboard Streamlit
 ├── data/data_analisis.csv     # 8.253 observasi siap analisis
 ├── notebooks/                 # analisis lengkap dengan output
 ├── src/
