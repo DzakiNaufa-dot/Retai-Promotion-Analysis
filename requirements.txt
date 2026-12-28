@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+statsmodels
+scikit-posthocs
+pyreadr      # membaca data sumber (.rds/.rda)
+openpyxl     # menulis .xlsx
+ipykernel    # menjalankan notebook
