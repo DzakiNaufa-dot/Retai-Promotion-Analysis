@@ -150,6 +150,29 @@ def departemen(df):
     return t.sort_values("Efek_persen", ascending=False)
 
 
+def penjualan():
+    """Pendapatan seluruh transaksi (457 toko) per departemen dan kategori, serta per bulan."""
+    produk, _, tx = data_mentah()
+    tx = tx.merge(produk[["product_id", "department", "product_category"]], on="product_id", how="left")
+    tx["product_category"] = tx["product_category"].fillna("TANPA KATEGORI")
+    tx["department"] = tx["department"].fillna("TANPA DEPARTEMEN")
+    tx["bulan"] = tx["transaction_timestamp"].dt.month
+    ringkas = dict(pendapatan=("sales_value", "sum"), transaksi=("basket_id", "nunique"))
+    return (tx.groupby(["department", "product_category"], as_index=False).agg(**ringkas).round(2),
+            tx.groupby(["department"], as_index=False).agg(**ringkas).round(2).sort_values("pendapatan", ascending=False),
+            tx.groupby(["department", "bulan"], as_index=False).agg(pendapatan=("sales_value", "sum")).round(2))
+
+
+def koefisien_simulator(df):
+    """Koefisien Model 3 beserta matriks kovariansinya, dipakai simulator promosi di dashboard."""
+    m = poisson_klaster(RUMUS["Model 3"], df)
+    pilih = [k for k in m.params.index if any(t in k for t in ("posisi", "display:mailer", "diskon"))]
+    nama = [("display|" if "posisi_display" in k else "mailer|") + k.split("[T.")[1].rstrip("]") if "[T." in k else k for k in pilih]
+    t = m.cov_params().loc[pilih, pilih].set_axis(nama, axis=1)
+    t.insert(0, "koefisien", m.params[pilih])
+    return t.set_axis(nama).rename_axis("faktor").reset_index()
+
+
 if __name__ == "__main__":
     HASIL.mkdir(exist_ok=True)
     df, alur = siapkan()
@@ -157,8 +180,10 @@ if __name__ == "__main__":
     ringkas = df.groupby("jenis").agg(Observasi=("qty", "size"), Rata_unit=("qty", "mean"), Rata_diskon=("diskon", "mean")).loc[JENIS].reset_index()
     tabel_uji, dunn = uji(df)
     efek, info = model(df)
+    kategori, jual_dept, bulanan = penjualan()
     for nama, t in {"alur_data": alur, "ringkasan_jenis": ringkas, "uji_hipotesis": tabel_uji, "efek_model": efek, "info_model": info,
-                    "per_departemen": departemen(df)}.items():
+                    "per_departemen": departemen(df), "simulator": koefisien_simulator(df),
+                    "pendapatan_kategori": kategori, "pendapatan_departemen": jual_dept, "pendapatan_bulanan": bulanan}.items():
         t.to_csv(HASIL / f"{nama}.csv", index=False)
         print(f"\n== {nama}\n", t.round(4).to_string(index=False))
     for k, t in dunn.items():

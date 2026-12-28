@@ -77,7 +77,7 @@ tentu berasal dari promosinya. Pertanyaan utama proyek ini:
 
 ![Efek posisi promosi](figures/02_posisi_promosi.png)
 
-- **Mailer halaman utama: +10,5%** (p = 0,009) setelah diskon dikontrol. Halaman dalam tidak signifikan.
+- **Mailer halaman utama: +10,5%** (p < 0,01) setelah diskon dikontrol. Halaman dalam tidak signifikan.
 - Belum ada bukti bahwa posisi display berpengaruh, atau bahwa display dan mailer saling menguatkan.
 
 ### 3. Departemen: hanya MEAT yang bertahan
@@ -144,11 +144,11 @@ Penyusutan besar terjadi karena sampel data promosi hanya mencakup 2 dari 457 to
 
 | Halaman | Isi |
 |---|---|
-| **Ringkasan** | Kesimpulan utama, efek promosi sebelum dan sesudah diskon dikontrol, saran tindakan |
-| **Jenis & Posisi Promosi** | Efek tiap jenis dan posisi promosi dengan selang kepercayaan |
-| **Departemen** | Respons sembilan departemen terhadap promosi |
-| **Eksplorasi Data** | Saring data menurut departemen dan toko, lalu unduh hasilnya |
-| **Metode** | Penyaringan data, uji hipotesis, model, dan keterbatasan |
+| **Ringkasan** | Peringkat pendapatan departemen, efek promosi sebelum dan sesudah diskon dikontrol, kesimpulan, rekomendasi |
+| **Pendapatan Produk** | Peta pendapatan per departemen, kategori tertinggi, dan pendapatan per bulan |
+| **Efek Promosi** | Efek jenis dan posisi promosi, serta simulasi dari Model 3 |
+| **Respons Departemen** | Respons promosi dibandingkan dengan pendapatan tiap departemen |
+| **Data dan Metode** | Eksplorasi data, uji hipotesis, model, dan keterbatasan |
 
 ```bash
 pip install -r app/requirements.txt
